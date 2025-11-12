@@ -1,0 +1,41 @@
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #fdfdfd;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ddd;
+}
+
+.form {
+  margin-bottom: 20px;
+}
+
+select, input, button {
+  margin: 5px;
+  padding: 6px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  background-color: #1976d2;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  padding: 6px 12px;
+}
+
+button:hover {
+  background-color: #125ba1;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  background: #fafafa;
+}
