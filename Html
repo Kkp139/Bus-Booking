@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>🚌 Bus Reservation System</h2>
+
+  <div class="form">
+    <label>From:</label>
+    <select [(ngModel)]="fromStation">
+      <option value="">Select</option>
+      <option *ngFor="let s of stations" [value]="s">{{ s }}</option>
+    </select>
+
+    <label>To:</label>
+    <select [(ngModel)]="toStation">
+      <option value="">Select</option>
+      <option *ngFor="let s of stations" [value]="s">{{ s }}</option>
+    </select>
+
+    <button (click)="searchRoutes()">Search</button>
+  </div>
+
+  <div *ngIf="searchResult.length > 0">
+    <h3>Available Routes:</h3>
+
+    <div *ngFor="let route of searchResult" class="card">
+      <h4>{{ route.name }}</h4>
+      <p>
+        <strong>Available Seats:</strong>
+        {{ getAvailableSeats(route, fromStation, toStation) }}
+      </p>
+
+      <input type="number" min="1" [(ngModel)]="seatsToBook" placeholder="Enter seats" />
+      <button (click)="bookSeats(route)">Book</button>
+    </div>
+  </div>
+
+  <div *ngIf="searchResult.length === 0 && fromStation && toStation">
+    <p>No routes found for selected stations.</p>
+  </div>
+</div>
